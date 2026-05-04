@@ -30,4 +30,19 @@ class ApiServices {
 
     }
   }
+
+  Future<PostModel> createPost(PostModel newPost) async {
+    final Uri url = Uri.parse('$baseUrl/posts');
+    final http.Response response = await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: json.encode(newPost.toJson())
+    );
+    if(response.statusCode == 201){
+      final Map<String, dynamic> jsonMap = jsonDecode(response.body);
+      return PostModel.fromJson(jsonMap);
+    }else{
+      throw Exception('Failed to create post: ${response.statusCode}');
+    }
+  }
 }
